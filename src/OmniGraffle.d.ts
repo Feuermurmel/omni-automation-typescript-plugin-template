@@ -11,12 +11,16 @@
 //     }
 // }
 
+declare const app: Application;
+declare const canvases: Canvas[];
+declare const document: GraffleDocument;
+declare const console: Console;
 
 // Alert
 
 declare class Alert {
     constructor (title: string, message: string);
-    show(callback: (option: number) => void | null): Promise<number>;
+    show(callback?: (option: number) => void): Promise<number>;
     addOption(string: string): void;
 }
 
@@ -199,10 +203,10 @@ declare class ColorSpace {
 // Console
 
 declare class Console {
-    log(message: Object, additional: Array<Object | null>): void;
-    error(message: Object, additional: Array<Object | null>): void;
-    info(message: Object, additional: Array<Object | null>): void;
-    warn(message: Object, additional: Array<Object | null>): void;
+    log(message: unknown, ...additional: Array<unknown>): void;
+    error(message: unknown, ...additional: Array<unknown>): void;
+    info(message: unknown, ...additional: Array<unknown>): void;
+    warn(message: unknown, ...additional: Array<unknown>): void;
     clear(): void;
 }
 
@@ -660,7 +664,7 @@ declare class Graphic {
     strokePattern: StrokeDash;
     strokeThickness: number;
     strokeType: StrokeType | null;
-    userData: object;
+    userData: Record<string, string>;
 }
 
 // GraphicView
@@ -1003,7 +1007,7 @@ declare class PlugIn {
 
 declare namespace PlugIn {
     class Action {
-        constructor (perform: Function);
+        constructor (perform: (selection: Selection, sender: any) => void);
         readonly description: string;
         readonly label: string;
         readonly longLabel: string;
@@ -1013,7 +1017,7 @@ declare namespace PlugIn {
         readonly perform: Function;
         readonly plugIn: PlugIn;
         readonly shortLabel: string;
-        validate: Function | null;
+        validate: ((selection: Selection, sender: any) => void) | null;
     }
 }
 
@@ -1021,7 +1025,7 @@ declare namespace PlugIn {
 
 declare namespace PlugIn {
     class Handler {
-        constructor (invoke: Function);
+        constructor (invoke: (selection: Selection, sender: any) => void);
         readonly invoke: Function;
         readonly name: string;
         readonly plugIn: PlugIn;
@@ -1741,7 +1745,7 @@ declare namespace XML {
         firstChildWithAttribute(attribute: string, value: string): XML.Element | null;
         attributeNamed(name: string): string | null;
         setAttribute(name: string, value: string | null): void;
-        apply(f: (node: string | XML.Element) => _omnijs_AnonymousProxy | null): _omnijs_AnonymousProxy | null;
+        apply(f: (node: string | XML.Element) => any | null): any | null;
         readonly attributeCount: number;
         readonly attributeNames: Array<string>;
         children: Array<string | XML.Element>;
@@ -1776,4 +1780,3 @@ declare namespace XML.WhitespaceBehavior {
     class Type {
     }
 }
-
