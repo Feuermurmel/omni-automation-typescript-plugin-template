@@ -30,6 +30,16 @@ The entry point of the plugin is in `src/main.ts`. Edit this file or
 [import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
 other files or libraries to extend the plugin.
 
+## TypeScript Type Definitions
+
+The repository includes type definitions for OmniGraffle, with some fixes to
+make them work with
+[`tsc`](https://www.typescriptlang.org/docs/handbook/compiler-options.html).
+
+Type definitions can be exported for any application supporting Omni Automation
+(see *TypeScript Definitions* in
+[TypeScript and Omni Automation](https://omni-automation.com/typescript/index.html)).
+
 ## Release
 
 To build the final plugin:
